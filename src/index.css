@@ -1,0 +1,642 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+  --success:#10b981;
+  --warning:#f59e0b;
+  --danger:#ef4444;
+
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+
+  --text:#0f172a;
+  --text-light:#64748b;
+
+  --border:#e2e8f0;
+
+  --radius-sm:12px;
+  --radius-md:18px;
+  --radius-lg:24px;
+  --radius-xl:30px;
+
+  --shadow-sm:0 2px 8px rgba(15,23,42,.05);
+  --shadow-md:0 8px 24px rgba(15,23,42,.08);
+  --shadow-lg:0 15px 40px rgba(15,23,42,.12);
+
+  --transition:.25s ease;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  color:var(--text);
+
+  background:
+    radial-gradient(circle at top left,
+      rgba(37,99,235,.08),
+      transparent 30%),
+    radial-gradient(circle at top right,
+      rgba(16,185,129,.08),
+      transparent 30%),
+    var(--bg);
+
+  -webkit-font-smoothing:antialiased;
+}
+
+#root{
+  min-height:100vh;
+}
+
+.app-shell{
+  max-width:1200px;
+  margin:auto;
+  padding:40px 24px 80px;
+}
+
+/* Header */
+
+.app-header{
+  position:relative;
+  overflow:hidden;
+
+  display:flex;
+  align-items:center;
+  gap:20px;
+
+  padding:32px;
+
+  margin-bottom:30px;
+
+  background:var(--surface);
+
+  border-radius:30px;
+
+  box-shadow:var(--shadow-lg);
+}
+
+.app-header::after{
+  content:"";
+  position:absolute;
+
+  top:-100px;
+  right:-100px;
+
+  width:250px;
+  height:250px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      rgba(37,99,235,.12),
+      transparent 70%
+    );
+}
+
+.app-header-accent{
+  width:70px;
+  height:70px;
+
+  border-radius:20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary-dark)
+    );
+
+  flex-shrink:0;
+}
+
+.app-header h1{
+  font-size:2.4rem;
+  font-weight:800;
+  margin-bottom:6px;
+}
+
+.app-header p{
+  color:var(--text-light);
+  font-size:1rem;
+}
+
+/* Tabs */
+
+.tab-bar{
+  display:flex;
+  gap:8px;
+
+  padding:8px;
+
+  background:
+    rgba(255,255,255,.8);
+
+  backdrop-filter:blur(12px);
+
+  border-radius:24px;
+
+  margin-bottom:24px;
+
+  box-shadow:var(--shadow-md);
+}
+
+.tab-btn{
+  flex:1;
+
+  border:none;
+
+  background:transparent;
+
+  padding:14px;
+
+  font-size:.95rem;
+  font-weight:600;
+
+  border-radius:18px;
+
+  cursor:pointer;
+
+  transition:var(--transition);
+}
+
+.tab-btn:hover{
+  background:#eef4ff;
+}
+
+.tab-btn.active{
+  color:white;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary-dark)
+    );
+
+  box-shadow:
+    0 10px 20px rgba(37,99,235,.25);
+}
+
+/* Cards */
+
+.card{
+  background:white;
+
+  border-radius:24px;
+
+  padding:24px;
+
+  margin-bottom:18px;
+
+  box-shadow:var(--shadow-md);
+}
+
+.section-label{
+  font-size:.75rem;
+  font-weight:700;
+
+  letter-spacing:.12em;
+  text-transform:uppercase;
+
+  color:var(--text-light);
+
+  margin-bottom:18px;
+}
+
+/* Forms */
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.form-group label{
+  display:block;
+
+  margin-bottom:8px;
+
+  font-size:.85rem;
+  font-weight:600;
+
+  color:var(--text-light);
+}
+
+.form-group input,
+.form-group select{
+  width:100%;
+
+  padding:14px 16px;
+
+  border:1px solid var(--border);
+
+  border-radius:14px;
+
+  font-size:15px;
+
+  transition:var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus{
+  outline:none;
+
+  border-color:var(--primary);
+
+  box-shadow:
+    0 0 0 4px rgba(37,99,235,.15);
+}
+
+/* Metric Cards */
+
+.metric-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+  gap:18px;
+
+  margin-bottom:24px;
+}
+
+.metric-card{
+  position:relative;
+
+  overflow:hidden;
+
+  padding:22px;
+
+  border-radius:22px;
+
+  background:white;
+
+  box-shadow:var(--shadow-md);
+
+  transition:var(--transition);
+}
+
+.metric-card:hover{
+  transform:translateY(-4px);
+}
+
+.metric-card::before{
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:5px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      #60a5fa
+    );
+}
+
+.mc-label{
+  color:var(--text-light);
+
+  font-size:.75rem;
+
+  text-transform:uppercase;
+
+  letter-spacing:.08em;
+}
+
+.mc-value{
+  margin-top:10px;
+
+  font-size:2rem;
+  font-weight:800;
+}
+
+.mc-sub{
+  margin-top:6px;
+
+  color:var(--text-light);
+}
+
+/* Progress Ring */
+
+.ring-row{
+  display:flex;
+  align-items:center;
+  gap:24px;
+
+  padding:24px;
+
+  margin-bottom:24px;
+
+  background:white;
+
+  border-radius:24px;
+
+  box-shadow:var(--shadow-md);
+}
+
+.ring-wrap{
+  position:relative;
+
+  width:100px;
+  height:100px;
+
+  flex-shrink:0;
+}
+
+.ring-center{
+  position:absolute;
+  inset:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:1rem;
+  font-weight:700;
+}
+
+.ring-info h3{
+  margin-bottom:8px;
+}
+
+.ring-info p{
+  color:var(--text-light);
+}
+
+/* Charts */
+
+.chart-title{
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+.chart-wrap{
+  margin-top:12px;
+}
+
+/* Log Inputs */
+
+.log-input-row{
+  display:grid;
+
+  grid-template-columns:
+    160px
+    120px
+    1fr
+    50px;
+
+  gap:12px;
+
+  margin-bottom:20px;
+}
+
+.log-input-row input{
+  padding:14px;
+
+  border:1px solid var(--border);
+
+  border-radius:14px;
+}
+
+.btn-add{
+  border:none;
+
+  border-radius:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--primary-dark)
+    );
+
+  color:white;
+
+  font-size:1.5rem;
+
+  cursor:pointer;
+
+  transition:var(--transition);
+}
+
+.btn-add:hover{
+  transform:translateY(-2px);
+}
+
+/* Log List */
+
+.log-empty{
+  color:var(--text-light);
+}
+
+.log-item{
+  display:grid;
+
+  grid-template-columns:
+    140px
+    1fr
+    100px
+    40px;
+
+  gap:10px;
+
+  padding:14px 0;
+
+  border-bottom:
+    1px solid var(--border);
+}
+
+.log-date{
+  color:var(--text-light);
+}
+
+.log-wt{
+  font-weight:700;
+}
+
+.btn-remove{
+  border:none;
+  background:none;
+
+  color:var(--danger);
+
+  font-size:22px;
+
+  cursor:pointer;
+}
+
+/* Reset */
+
+.reset-btn{
+  margin-top:20px;
+
+  border:none;
+
+  background:#fee2e2;
+
+  color:#b91c1c;
+
+  padding:12px 18px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:600;
+}
+
+/* Meals */
+
+.meals-intro{
+  margin-bottom:18px;
+
+  color:var(--text-light);
+}
+
+.meal-card{
+  background:white;
+
+  border-radius:22px;
+
+  padding:22px;
+
+  margin-bottom:14px;
+
+  box-shadow:var(--shadow-md);
+
+  transition:var(--transition);
+}
+
+.meal-card:hover{
+  transform:translateY(-5px);
+}
+
+.meal-card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:10px;
+}
+
+.meal-card-name{
+  font-size:1rem;
+  font-weight:700;
+}
+
+.meal-kcal-badge{
+  background:#dbeafe;
+
+  color:#1e40af;
+
+  padding:6px 12px;
+
+  border-radius:999px;
+
+  font-size:.85rem;
+  font-weight:700;
+}
+
+.meal-time{
+  margin-bottom:12px;
+
+  color:var(--text-light);
+}
+
+.meal-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.chip{
+  background:#f1f5f9;
+
+  padding:8px 12px;
+
+  border-radius:999px;
+
+  font-size:.85rem;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+  .app-shell{
+    padding:20px 14px 60px;
+  }
+
+  .app-header{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .app-header h1{
+    font-size:2rem;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .metric-grid{
+    grid-template-columns:1fr;
+  }
+
+  .ring-row{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .log-input-row{
+    grid-template-columns:1fr;
+  }
+
+  .btn-add{
+    height:50px;
+  }
+
+  .log-item{
+    grid-template-columns:1fr;
+  }
+
+  .tab-bar{
+    flex-direction:column;
+  }
+}
+.export-btn{
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  background:#dbeafe;
+  color:#1e40af;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.export-btn:hover{
+  background:#bfdbfe;
+}
+.app-logo{
+  width:80px;
+  height:80px;
+  object-fit:contain;
+  flex-shrink:0;
+}
